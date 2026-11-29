@@ -50,6 +50,8 @@ dependencies:
   http: ^1.6.0
   # Recorte de las franjas negras de las miniaturas de YouTube (carátulas).
   image: ^4.5.0
+  # SHA-256 de la APK descargada al actualizar desde la app.
+  crypto: ^3.0.6
 dev_dependencies:
   flutter_test:
     sdk: flutter
