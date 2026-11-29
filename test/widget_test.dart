@@ -5,7 +5,35 @@ import 'package:provider/provider.dart';
 import 'package:aura_music/main.dart';
 import 'package:aura_music/services/player_service.dart';
 import 'package:aura_music/services/storage_service.dart';
+import 'package:aura_music/services/update_platform.dart';
+import 'package:aura_music/services/update_service.dart';
 import 'package:aura_music/services/youtube_service.dart';
+
+class _NonOfficialUpdatePlatform implements UpdatePlatform {
+  @override
+  set onInstallStatus(InstallStatusCallback? callback) {}
+
+  @override
+  Future<bool> canInstallPackages() async => false;
+
+  @override
+  Future<int> getSdkInt() async => 34;
+
+  @override
+  Future<int> getVersionCode() async => 1;
+
+  @override
+  Future<String> getVersionName() async => '1.0.0';
+
+  @override
+  Future<String> installApk(String path) async => 'error:no oficial';
+
+  @override
+  Future<bool> isOfficialBuild() async => false;
+
+  @override
+  Future<void> openInstallPermissionSettings() async {}
+}
 
 void main() {
   testWidgets(
@@ -14,6 +42,7 @@ void main() {
       final storage = MusicStorageService();
       final player = PlayerService();
       final youtube = YoutubeDownloadService();
+      final update = UpdateService(platform: _NonOfficialUpdatePlatform());
 
       try {
         await tester.pumpWidget(
@@ -22,6 +51,7 @@ void main() {
               ChangeNotifierProvider.value(value: storage),
               ChangeNotifierProvider.value(value: player),
               ChangeNotifierProvider.value(value: youtube),
+              ChangeNotifierProvider.value(value: update),
             ],
             child: const AuraMusicApp(),
           ),
@@ -84,6 +114,7 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox.shrink());
+        update.dispose();
         youtube.dispose();
         player.dispose();
         storage.dispose();
