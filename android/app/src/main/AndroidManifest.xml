@@ -12,6 +12,8 @@
     <!-- Obligatorio en Android 13+ para mostrar la notificación de reproducción. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <!-- Solo se usa para instalar las actualizaciones propias de Aura desde la app. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
 
     <application
         android:label="Aura Music"
@@ -27,6 +29,12 @@
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
+
+        <!-- Recibe el estado de las sesiones de PackageInstaller; no se exporta para que
+             solo el sistema pueda enviar resultados mediante el PendingIntent de la app. -->
+        <receiver
+            android:name=".UpdateStatusReceiver"
+            android:exported="false" />
 
         <!-- Servicio en primer plano: mantiene la reproducción y la
              notificación persistentes cuando la app pasa a segundo plano. -->
