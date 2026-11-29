@@ -14,7 +14,9 @@ List<String> parseChangelog(String text) {
     } else if (line == '-' || line == '•') {
       continue;
     }
-    if (line.isNotEmpty) {
+    // «Aura Music 1.1.0:» es el encabezado del changelog de tienda, no una
+    // novedad: la hoja de actualización ya muestra la versión como título.
+    if (line.isNotEmpty && !line.endsWith(':')) {
       notes.add(line);
     }
   }

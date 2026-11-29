@@ -147,5 +147,9 @@ void main() {
         'Línea sin viñeta',
       ]);
     });
+
+    test('omite el encabezado «Aura Music X.Y.Z:» del changelog de tienda', () {
+      expect(parseChangelog('Aura Music 1.1.0:\n- Novedad'), ['Novedad']);
+    });
   });
 }
