@@ -1,0 +1,4 @@
+Aura Music 1.1.0:
+- Actualizaciones desde la app: aviso en Inicio con las novedades y descarga con un toque
+- La APK se verifica con su SHA-256 y se instala con el instalador de Android, sin perder tus datos
+- Ajustes: buscar actualizaciones a mano o apagar la búsqueda automática
