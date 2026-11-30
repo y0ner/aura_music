@@ -12,34 +12,44 @@ void main() {
       'https://github.com/y0ner/aura_music/releases/download/v1.0.0/aura-music-v1.0.0-arm64.apk';
 
   group('buildVersionJson', () {
-    test('el JSON de la 1.0.0 es idéntico al de website/version.json', () {
-      final expected = File('website/version.json').readAsStringSync();
-      final notesEs = parseChangelog(
-        File('fastlane/metadata/android/es-ES/changelogs/1.txt')
-            .readAsStringSync(),
-      );
-      final notesEn = parseChangelog(
-        File('fastlane/metadata/android/en-US/changelogs/1.txt')
-            .readAsStringSync(),
-      );
+    test(
+      'website/version.json es idéntico a lo que genera el script para su versión',
+      () {
+        // Se reconstruye desde los datos del propio archivo y del changelog de
+        // su versionCode: así la prueba sigue valiendo después de cada release.
+        final expected = File('website/version.json').readAsStringSync();
+        final current = jsonDecode(expected) as Map<String, dynamic>;
+        final code = current['versionCode'] as int;
+        final apk = current['apk'] as Map<String, dynamic>;
+        final notesEs = parseChangelog(
+          File('fastlane/metadata/android/es-ES/changelogs/$code.txt')
+              .readAsStringSync(),
+        );
+        final notesEn = parseChangelog(
+          File('fastlane/metadata/android/en-US/changelogs/$code.txt')
+              .readAsStringSync(),
+        );
 
-      final actual = buildVersionJson(
-        versionName: '1.0.0',
-        versionCode: 1,
-        minSdk: 24,
-        publishedAt: '2026-11-27',
-        apkUrl: validUrl,
-        sha256: validSha,
-        size: 22063661,
-        notesEs: notesEs,
-        notesEn: notesEn,
-      );
+        final actual = buildVersionJson(
+          versionName: current['versionName'] as String,
+          versionCode: code,
+          minSdk: current['minSdk'] as int,
+          publishedAt: current['publishedAt'] as String,
+          apkUrl: apk['url'] as String,
+          sha256: apk['sha256'] as String,
+          size: apk['size'] as int,
+          notesEs: notesEs,
+          notesEn: notesEn,
+        );
 
-      expect(actual, expected);
-      final decoded = jsonDecode(actual) as Map<String, dynamic>;
-      expect(decoded['schema'], 1);
-      expect(decoded['versionCode'], 1);
-    });
+        expect(actual, expected);
+        expect(current['schema'], 1);
+        expect(
+          apk['url'],
+          endsWith('/v${current['versionName']}/aura-music-v${current['versionName']}-arm64.apk'),
+        );
+      },
+    );
 
     test('rechaza URL http con ArgumentError', () {
       expect(
