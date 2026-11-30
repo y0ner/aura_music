@@ -11,6 +11,8 @@ import 'services/lyrics_service.dart';
 import 'services/play_history.dart';
 import 'services/storage_service.dart';
 import 'services/player_service.dart';
+import 'services/update_platform.dart';
+import 'services/update_service.dart';
 import 'services/youtube_service.dart';
 import 'theme/app_theme.dart';
 import 'screens/home_screen.dart';
@@ -73,6 +75,9 @@ void main() async {
   final youtubeService = YoutubeDownloadService(
     lyricsService: LyricsService.shared,
   );
+  final updateService = UpdateService(
+    platform: MethodChannelUpdatePlatform(),
+  );
 
   debugPrint('aura: lanzando runApp');
   runApp(
@@ -81,6 +86,7 @@ void main() async {
         ChangeNotifierProvider.value(value: storageService),
         ChangeNotifierProvider.value(value: playerService),
         ChangeNotifierProvider.value(value: youtubeService),
+        ChangeNotifierProvider.value(value: updateService),
       ],
       child: const AuraMusicApp(),
     ),
@@ -91,13 +97,20 @@ void main() async {
   // MIUI/HyperOS (el diálogo de permiso queda pegado como activity invisible
   // y la pantalla se ve negra). La UI pinta el tema oscuro de inmediato y la
   // biblioteca aparece cuando el escaneo termina.
-  WidgetsBinding.instance.addPostFrameCallback((_) {
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
     debugPrint('aura: inicializando biblioteca (post-frame)');
-    storageService.initialize().then((_) {
+    try {
+      await storageService.initialize();
       debugPrint('aura: biblioteca lista');
-    }).catchError((Object e) {
+    } catch (e) {
       debugPrint('aura: error inicializando biblioteca: $e');
-    });
+    }
+    try {
+      await updateService.load();
+      await updateService.checkOnStartup();
+    } catch (e) {
+      debugPrint('aura: error comprobando actualizaciones: $e');
+    }
   });
 }
 

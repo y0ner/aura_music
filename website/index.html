@@ -183,11 +183,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow" data-i18n="hero.eyebrow">Reproductor de música para Android · v1.0.0</p>
+        <p class="eyebrow" id="hero-eyebrow" data-i18n="hero.eyebrow">Reproductor de música para Android · v1.0.0</p>
         <h1><span data-i18n="hero.t1">Tu música,</span> <span class="grad-text" data-i18n="hero.t2">sin conexión.</span></h1>
         <p class="lead" data-i18n="hero.lead">Cada carpeta es una playlist. Letras sincronizadas, una interfaz oscura inspirada en YouTube Music y descargas pegando un enlace. Sin cuenta, sin anuncios, sin rastreo.</p>
         <div class="cta">
-          <a class="btn btn-main" href="https://github.com/y0ner/aura_music/releases/latest/download/aura-music-v1.0.0-arm64.apk">
+          <a class="btn btn-main" id="hero-download" href="https://github.com/y0ner/aura_music/releases/latest/download/aura-music-v1.0.0-arm64.apk">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
             <span data-i18n="cta.download">Descargar APK</span>
           </a>
@@ -198,7 +198,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
         </div>
         <div class="meta">
           <span data-i18n="meta.android">Android 7.0+</span>
-          <span>~22 MB</span>
+          <span id="hero-size">~22 MB</span>
           <span data-i18n="meta.offline">Sin conexión</span>
           <span>GPLv3</span>
         </div>
@@ -294,7 +294,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
       <div class="head">
         <p class="eyebrow" data-i18n="priv.eyebrow">Privacidad</p>
         <h2 data-i18n="priv.title">Tu música no sale de tu teléfono.</h2>
-        <p data-i18n="priv.sub">Aura solo usa internet cuando pegas un enlace de YouTube, cuando busca la letra de una canción en LRCLIB o cuando recupera la carátula de una canción que descargaste de YouTube.</p>
+        <p data-i18n="priv.sub">Aura solo usa internet cuando pegas un enlace de YouTube, cuando busca la letra de una canción en LRCLIB, cuando recupera la carátula de una canción que descargaste de YouTube o cuando busca una versión nueva de Aura (como máximo una vez al día).</p>
       </div>
       <div class="privacy-list">
         <div><b data-i18n="p1.t">Sin cuenta</b><span data-i18n="p1.d">Abres la app y suena. No hay registro ni inicio de sesión.</span></div>
@@ -309,10 +309,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
       <div class="download-card">
         <img class="icon" src="/img/icon.png" alt="" width="128" height="128">
         <div>
-          <h2>Aura Music 1.0.0</h2>
+          <h2 id="dl-version">Aura Music 1.0.0</h2>
           <dl class="specs">
-            <div><dt data-i18n="sp.date">Fecha</dt><dd data-i18n="sp.date.v">27 nov 2026</dd></div>
-            <div><dt data-i18n="sp.size">Tamaño</dt><dd>~22 MB</dd></div>
+            <div><dt data-i18n="sp.date">Fecha</dt><dd id="dl-date" data-i18n="sp.date.v">27 nov 2026</dd></div>
+            <div><dt data-i18n="sp.size">Tamaño</dt><dd id="dl-size">~22 MB</dd></div>
             <div><dt data-i18n="sp.req">Requisitos</dt><dd data-i18n="sp.req.v">Android 7.0+ · arm64</dd></div>
             <div><dt data-i18n="sp.license">Licencia</dt><dd>GPLv3</dd></div>
             <div><dt data-i18n="sp.price">Precio</dt><dd data-i18n="sp.price.v">Gratis</dd></div>
@@ -323,7 +323,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
             </div>
           </dl>
           <div class="cta" style="margin-top:0">
-            <a class="btn btn-main" href="https://github.com/y0ner/aura_music/releases/latest/download/aura-music-v1.0.0-arm64.apk">
+            <a class="btn btn-main" id="dl-link" href="https://github.com/y0ner/aura_music/releases/latest/download/aura-music-v1.0.0-arm64.apk">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
               <span data-i18n="cta.download">Descargar APK</span>
             </a>
@@ -365,15 +365,15 @@ const EN = {
   "band.s1":"Paste the link and tap “Analyze link”.","band.s2":"Choose which playlist to save it to.","band.s3":"Follow the download queue: cancel, retry or clear finished items.",
   "shots.eyebrow":"Screenshots","shots.title":"Dark, fast and yours.",
   "cap.s1":"Home","cap.s2":"Player","cap.s3":"Library","cap.s4":"Playlist","cap.s5":"Liked music","cap.s6":"Search","cap.s7":"Add from YouTube","cap.s8":"Songs with filters",
-  "priv.eyebrow":"Privacy","priv.title":"Your music never leaves your phone.","priv.sub":"Aura only goes online when you paste a YouTube link, when it looks up a song’s lyrics on LRCLIB, or when it restores the cover of a song you downloaded from YouTube.",
+  "priv.eyebrow":"Privacy","priv.title":"Your music never leaves your phone.","priv.sub":"Aura only goes online when you paste a YouTube link, when it looks up a song’s lyrics on LRCLIB, when it restores the cover of a song you downloaded from YouTube, or when it checks for a new version of Aura (once a day at most).",
   "p1.t":"No account","p1.d":"Open the app and press play. No sign-up, no login.",
   "p2.t":"No ads, no tracking","p2.d":"No analytics, no advertising SDKs.",
   "p3.t":"Open source","p3.d":"GPLv3: read, build and improve every line.",
-  "sp.date":"Date","sp.date.v":"Nov 27, 2026","sp.size":"Size","sp.req":"Requirements","sp.req.v":"Android 7.0+ · arm64","sp.license":"License","sp.price":"Price","sp.price.v":"Free","sp.lang":"Language","sp.lang.v":"Spanish","sp.copy":"Copy","sp.copied":"Copied",
+  "sp.date":"Date","sp.date.v":"Nov 27, 2026","sp.size":"Size","sp.req":"Requirements","sp.req.v":"Android 7.0+ · arm64","sp.license":"License","sp.price":"Price","sp.price.v":"Free","sp.lang":"Language","sp.lang.v":"Spanish","sp.copy":"Copy","sp.copied":"Copied","sp.apkSha":"File SHA-256",
   "foot.by":"made by","foot.license":"License","foot.disclaimer":"Aura Music is not affiliated with YouTube or Google. Downloading YouTube content may violate its Terms of Service: only download what you have the right to keep.",
   "alt.s1":"Aura home screen with playlists grid","alt.s2":"Fullscreen player","alt.s3":"Library","alt.s4":"Playlist detail","alt.s5":"Liked music","alt.s6":"Search","alt.s7":"Add music from a YouTube link","alt.s8":"Songs filtered by folder"
 };
-const ES = {};
+const ES = {"sp.apkSha":"SHA-256 del archivo"};
 document.querySelectorAll("[data-i18n]").forEach(el => ES[el.dataset.i18n] = el.textContent);
 const ALT_ES = {"alt.s1":"Inicio de Aura con la cuadrícula de playlists","alt.s2":"Reproductor completo","alt.s3":"Biblioteca","alt.s4":"Detalle de una playlist","alt.s5":"Música que te gustó","alt.s6":"Buscar","alt.s7":"Añadir música desde un enlace de YouTube","alt.s8":"Canciones filtradas por carpeta"};
 function setLang(lang){
@@ -388,15 +388,113 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
 let initial = "es";
 try { initial = localStorage.getItem("aura-lang") || (navigator.language || "es").slice(0, 2); } catch (e) {}
 setLang(initial === "en" ? "en" : "es");
-document.getElementById("copy-sha").addEventListener("click", async (e) => {
-  const btn = e.currentTarget;
+function bindCopyButton(btn, code){
+  if (!btn || !code) return;
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      const lang = document.documentElement.lang;
+      btn.textContent = lang === "en" ? EN["sp.copied"] : "Copiado";
+      setTimeout(() => {
+        const activeLang = document.documentElement.lang;
+        btn.textContent = activeLang === "en" ? EN["sp.copy"] : ES["sp.copy"];
+      }, 1800);
+    } catch (err) { btn.textContent = "—"; }
+  });
+}
+bindCopyButton(document.getElementById("copy-sha"), document.getElementById("sha"));
+
+function formatPublishedDate(isoDate, lang){
+  if (typeof isoDate !== "string") return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate.trim());
+  if (!m) return isoDate;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  if (Number.isNaN(d.getTime())) return isoDate;
+  if (lang === "en") {
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
+    }).format(d);
+  }
+  const monthsEs = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  return `${d.getUTCDate()} ${monthsEs[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+function renderApkSha(sha256){
+  const certRow = document.getElementById("sha")?.closest(".sha");
+  if (!certRow || !certRow.parentElement) return;
+  let row = document.getElementById("apk-sha-row");
+  if (!row) {
+    row = document.createElement("div");
+    row.className = "sha";
+    row.id = "apk-sha-row";
+
+    const label = document.createElement("dt");
+    label.style.flexBasis = "100%";
+    label.dataset.i18n = "sp.apkSha";
+    label.textContent = ES["sp.apkSha"];
+
+    const code = document.createElement("code");
+    code.id = "apk-sha";
+
+    const btn = document.createElement("button");
+    btn.className = "copy";
+    btn.id = "copy-apk-sha";
+    btn.type = "button";
+    btn.dataset.i18n = "sp.copy";
+    btn.textContent = ES["sp.copy"];
+
+    row.append(label, code, btn);
+    certRow.insertAdjacentElement("afterend", row);
+    bindCopyButton(btn, code);
+  }
+  document.getElementById("apk-sha").textContent = sha256;
+}
+
+async function loadLatestVersion(){
   try {
-    await navigator.clipboard.writeText(document.getElementById("sha").textContent.trim());
-    const lang = document.documentElement.lang;
-    btn.textContent = lang === "en" ? EN["sp.copied"] : "Copiado";
-    setTimeout(() => btn.textContent = lang === "en" ? EN["sp.copy"] : ES["sp.copy"], 1800);
-  } catch (err) { btn.textContent = "—"; }
-});
+    const res = await fetch("/version.json");
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || data.schema !== 1) return;
+
+    if (typeof data.versionName === "string" && data.versionName.trim()) {
+      const v = data.versionName.trim();
+      ES["hero.eyebrow"] = `Reproductor de música para Android · v${v}`;
+      EN["hero.eyebrow"] = `Music player for Android · v${v}`;
+      const dlVersion = document.getElementById("dl-version");
+      if (dlVersion) dlVersion.textContent = `Aura Music ${v}`;
+    }
+
+    if (typeof data.publishedAt === "string" && data.publishedAt.trim()) {
+      ES["sp.date.v"] = formatPublishedDate(data.publishedAt, "es");
+      EN["sp.date.v"] = formatPublishedDate(data.publishedAt, "en");
+    }
+
+    const apk = data.apk;
+    if (apk && typeof apk === "object") {
+      if (typeof apk.size === "number" && apk.size > 0) {
+        const heroSize = document.getElementById("hero-size");
+        const dlSize = document.getElementById("dl-size");
+        if (heroSize) heroSize.textContent = `~${Math.round(apk.size / 1e6)} MB`;
+        if (dlSize) dlSize.textContent = `${(apk.size / 1e6).toFixed(1)} MB`;
+      }
+      if (typeof apk.url === "string" && apk.url.startsWith("https://")) {
+        const heroLink = document.getElementById("hero-download");
+        const dlLink = document.getElementById("dl-link");
+        if (heroLink) heroLink.href = apk.url;
+        if (dlLink) dlLink.href = apk.url;
+      }
+      if (typeof apk.sha256 === "string" && /^[0-9a-f]{64}$/i.test(apk.sha256.trim())) {
+        renderApkSha(apk.sha256.trim().toLowerCase());
+      }
+    }
+
+    setLang(document.documentElement.lang === "en" ? "en" : "es");
+  } catch (err) {
+    /* Si falla la carga, se conserva el contenido escrito a mano. */
+  }
+}
+loadLatestVersion();
 </script>
 </body>
 </html>

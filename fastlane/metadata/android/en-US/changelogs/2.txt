@@ -1,0 +1,4 @@
+Aura Music 1.1.0:
+- In-app updates: a banner on Home shows what's new and updates with one tap
+- The APK is verified against its SHA-256 and installed with Android's installer, keeping your data
+- Settings: check for updates manually or turn off automatic checks

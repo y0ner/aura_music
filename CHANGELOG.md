@@ -5,6 +5,14 @@ All notable changes to **Aura Music** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-29
+
+### Added
+
+- **In-app updates:** Aura checks `version.json` on its website once a day (switchable in Settings, plus a manual *Check for updates*). A banner on Home shows what's new; *Update* downloads the APK with a progress bar, verifies its size and SHA-256, asks once for the "install unknown apps" permission and hands it to Android's `PackageInstaller`, which updates the app keeping its data. Only builds signed with the official Aura key look for updates.
+- **One-command releases:** `tool/publicar_version.sh` builds and verifies the signed APK, creates the GitHub release and only then publishes `version.json`, so installed apps never point to a missing file.
+- **Website:** the download card reads the latest version, size and file SHA-256 from `version.json`.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added
@@ -32,4 +40,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **«Nueva playlist» button over the song list:** It now only shows in the *Playlists* view, so it no longer covers the song menus.
 - **Duplicate songs in auto playlists:** Deduplicated repeated tracks (by YouTube video ID across folders) in *Recently Played*, *Most Played*, and *Recently Added* lists.
 
+[1.1.0]: https://github.com/y0ner/aura_music/releases/tag/v1.1.0
 [1.0.0]: https://github.com/y0ner/aura_music/releases/tag/v1.0.0

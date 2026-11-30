@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/collage_cover.dart';
 import '../widgets/header_bar.dart';
 import '../widgets/song_tile.dart';
+import '../widgets/update_banner.dart';
 import 'playlist_detail_screen.dart';
 
 /// Pantalla principal de Inicio con accesos rápidos, cuadrícula 3 × 3 y
@@ -144,6 +145,7 @@ class _InicioScreenState extends State<InicioScreen> {
                           onSettingsPressed: widget.onOpenSettings,
                         ),
                       ),
+                      const SliverToBoxAdapter(child: UpdateBanner()),
                       if (storage.isLoading)
                         const SliverFillRemaining(
                           hasScrollBody: false,

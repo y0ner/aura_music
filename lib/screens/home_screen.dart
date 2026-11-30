@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../services/storage_service.dart';
+import '../services/update_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/fullscreen_player.dart';
 import '../widgets/mini_player.dart';
+import '../widgets/update_sheet.dart';
 import 'buscar_screen.dart';
 import 'inicio_screen.dart';
 import 'library_screen.dart';
@@ -62,8 +64,54 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Future<void> _checkForUpdates(
+    BuildContext sheetContext,
+    UpdateService updateService,
+  ) async {
+    Navigator.pop(sheetContext);
+    await updateService.checkNow();
+    if (!mounted) return;
+
+    final String? message;
+    switch (updateService.status) {
+      case UpdateStatus.available:
+      case UpdateStatus.downloading:
+      case UpdateStatus.verifying:
+      case UpdateStatus.readyToInstall:
+      case UpdateStatus.needsPermission:
+      case UpdateStatus.installing:
+        if (updateService.available != null) {
+          showUpdateSheet(context);
+        }
+        return;
+      case UpdateStatus.upToDate:
+        message = 'Aura está al día';
+      case UpdateStatus.notOfficial:
+        message =
+            'Esta copia no es la oficial: descarga Aura desde aura-musica.vercel.app';
+      case UpdateStatus.error:
+        message =
+            updateService.errorMessage ?? UpdateService.checkErrorMessage;
+      case UpdateStatus.idle:
+      case UpdateStatus.checking:
+        message = null;
+    }
+
+    if (message == null) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          message,
+          style: AppTheme.itemSubtitle.copyWith(color: AppTheme.textPrimary),
+        ),
+        backgroundColor: AppTheme.surfaceHigh,
+      ),
+    );
+  }
+
   void _showFolderOptions(BuildContext context) {
     final storage = Provider.of<MusicStorageService>(context, listen: false);
+    final updateService = Provider.of<UpdateService?>(context, listen: false);
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppTheme.surfaceHigh,
@@ -265,6 +313,64 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     onTap: scan,
                   ),
+                  if (updateService != null) ...[
+                    const Divider(color: AppTheme.outline, height: 1),
+                    ListenableBuilder(
+                      listenable: updateService,
+                      builder: (context, _) {
+                        final versionName = updateService.installedVersionName;
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SwitchListTile(
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: AppTheme.space24,
+                                vertical: AppTheme.space4,
+                              ),
+                              activeThumbColor: AppTheme.bg,
+                              activeTrackColor: AppTheme.textPrimary,
+                              inactiveThumbColor: AppTheme.textSecondary,
+                              inactiveTrackColor: AppTheme.chip,
+                              trackOutlineColor: WidgetStateProperty.resolveWith(
+                                (states) => states.contains(WidgetState.selected)
+                                    ? Colors.transparent
+                                    : AppTheme.outline,
+                              ),
+                              title: const Text(
+                                'Buscar actualizaciones automáticamente',
+                                style: AppTheme.itemTitle,
+                              ),
+                              value: updateService.autoCheck,
+                              onChanged: (value) =>
+                                  updateService.setAutoCheck(value),
+                            ),
+                            ListTile(
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: AppTheme.space24,
+                                vertical: AppTheme.space8,
+                              ),
+                              leading: const Icon(
+                                Icons.system_update,
+                                color: AppTheme.textPrimary,
+                                size: 24,
+                              ),
+                              title: const Text(
+                                'Buscar actualizaciones',
+                                style: AppTheme.itemTitle,
+                              ),
+                              subtitle: versionName != null
+                                  ? Text(
+                                      'Versión $versionName',
+                                      style: AppTheme.caption,
+                                    )
+                                  : null,
+                              onTap: () => _checkForUpdates(ctx, updateService),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ],
                   const SizedBox(height: AppTheme.space24),
                 ],
               ),

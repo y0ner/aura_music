@@ -8,18 +8,18 @@ archivo choca con una instrucción de un brief, gana este archivo.
 | Rol | Quién | Qué hace |
 |---|---|---|
 | **Humano** | Yoner | Aprueba cada oleada, autoriza los merges y prueba en su Xiaomi (Android 16) y en Linux. |
-| **Agente jefe** | Claude Code | Escribe los briefs, crea ramas y *worktrees*, revisa, corre pruebas y builds, abre los PR y fusiona a `integracion/rediseno` con autorización. |
+| **Agente jefe** | Claude Code | Escribe los briefs, crea ramas y *worktrees*, revisa, corre pruebas y builds, abre los PR y fusiona a la rama de integración de la oleada (p. ej. `integracion/actualizaciones`) con autorización. |
 | **Agentes trabajadores** | Gemini (CLI `agy`) | Implementan **una tarea por rama**, en su propio *worktree*, tocando solo los archivos de su brief. |
 
 ## 2. Flujo (una tarea = una rama = un PR)
 
-1. El jefe crea el *worktree* desde `integracion/rediseno`.
+1. El jefe crea el *worktree* desde la rama de integración de la oleada.
 2. El trabajador recibe `docs/agentes/briefs/<id>.md` y trabaja **solo** en su *worktree*.
 3. El trabajador hace commits pequeños y **no hace push**.
-4. El jefe revisa (sección 4), hace push y abre el PR contra `integracion/rediseno`.
+4. El jefe revisa (sección 4), hace push y abre el PR contra la rama de integración.
 5. Si algo falla, el jefe devuelve el error exacto con archivo y línea; el trabajador corrige en la misma rama.
-6. Con la revisión aprobada, el jefe fusiona con *squash* a `integracion/rediseno`.
-7. La rama principal solo recibe cambios tras la prueba del humano.
+6. Con la revisión aprobada, el jefe fusiona con *squash* a la rama de integración.
+7. `dev` y `main` solo reciben cambios tras la prueba del humano.
 
 ## 3. Reglas para los trabajadores
 
