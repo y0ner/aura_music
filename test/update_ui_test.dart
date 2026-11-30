@@ -180,6 +180,12 @@ Widget _buildApp(_UiTestEnv env) {
   );
 }
 
+/// Completer creado en tiempo real: uno creado dentro del reloj simulado de
+/// la prueba programa su respuesta en ese reloj, que no avanza mientras se
+/// espera con `tester.runAsync`, y la prueba se queda colgada.
+Future<Completer<void>> _realCompleter(WidgetTester tester) async =>
+    (await tester.runAsync(() async => Completer<void>()))!;
+
 void main() {
   testWidgets(
     'el banner aparece con una versión nueva y desaparece al tocar «Ahora no»',
@@ -202,7 +208,11 @@ void main() {
         expect(find.text('Ver novedades'), findsOneWidget);
         expect(find.byTooltip('Ahora no'), findsOneWidget);
 
-        await tester.tap(find.byTooltip('Ahora no'));
+        // Lo que toca dispara escrituras o descargas reales: en tiempo real.
+        await tester.runAsync(() async {
+          await tester.tap(find.byTooltip('Ahora no'));
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.pumpAndSettle();
         await tester.runAsync(() => env.update.load());
         await tester.pump();
@@ -223,7 +233,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
 
-      final releaseSecondChunk = Completer<void>();
+      final releaseSecondChunk = await _realCompleter(tester);
       final client = MockClient.streaming((request, _) async {
         if (request.url.path.endsWith('version.json')) {
           final bytes = utf8.encode(_manifestJson());
@@ -248,9 +258,9 @@ void main() {
       });
 
       final env = await _createEnv(tester, client: client);
-      final downloadingReached = Completer<void>();
-      final installingReached = Completer<void>();
-      final installCalled = Completer<void>();
+      final downloadingReached = await _realCompleter(tester);
+      final installingReached = await _realCompleter(tester);
+      final installCalled = await _realCompleter(tester);
       env.platform.onInstallCalled = installCalled;
       env.update.addListener(() {
         if (env.update.status == UpdateStatus.downloading &&
@@ -278,7 +288,11 @@ void main() {
         expect(find.text('Descargas más estables.'), findsOneWidget);
         expect(find.text('Actualizar'), findsOneWidget);
 
-        await tester.tap(find.text('Actualizar'));
+        // Lo que toca dispara escrituras o descargas reales: en tiempo real.
+        await tester.runAsync(() async {
+          await tester.tap(find.text('Actualizar'));
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.runAsync(() => downloadingReached.future);
         await tester.pump();
 
@@ -334,9 +348,9 @@ void main() {
 
       final platform = _FakeUpdatePlatform(canInstall: false);
       final env = await _createEnv(tester, client: client, platform: platform);
-      final needsPermissionReached = Completer<void>();
-      final installingReached = Completer<void>();
-      final installCalled = Completer<void>();
+      final needsPermissionReached = await _realCompleter(tester);
+      final installingReached = await _realCompleter(tester);
+      final installCalled = await _realCompleter(tester);
       platform.onInstallCalled = installCalled;
       env.update.addListener(() {
         if (env.update.status == UpdateStatus.needsPermission &&
@@ -356,7 +370,11 @@ void main() {
 
         await tester.tap(find.text('Ver novedades'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Actualizar'));
+        // Lo que toca dispara escrituras o descargas reales: en tiempo real.
+        await tester.runAsync(() async {
+          await tester.tap(find.text('Actualizar'));
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.runAsync(() => needsPermissionReached.future);
         await tester.pump();
 
@@ -374,7 +392,29 @@ void main() {
         expect(platform.openSettingsCalls, 1);
 
         platform.canInstall = true;
-        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        // Sale y vuelve del ajuste de Android: el reintento instala de verdad,
+        // así que el cambio de ciclo de vida va en tiempo real.
+        await tester.runAsync(() async {
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.inactive,
+          );
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.hidden,
+          );
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.paused,
+          );
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.hidden,
+          );
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.inactive,
+          );
+          tester.binding.handleAppLifecycleStateChanged(
+            AppLifecycleState.resumed,
+          );
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.runAsync(
           () => Future.wait<void>([
             installingReached.future,
@@ -416,7 +456,7 @@ void main() {
           ),
         ),
       );
-      final upToDateReached = Completer<void>();
+      final upToDateReached = await _realCompleter(tester);
       env.update.addListener(() {
         if (env.update.status == UpdateStatus.upToDate &&
             !upToDateReached.isCompleted) {
@@ -435,7 +475,11 @@ void main() {
         await tester.ensureVisible(searchUpdatesTile);
         expect(find.text('Versión 1.1.0'), findsOneWidget);
 
-        await tester.tap(searchUpdatesTile);
+        // Lo que toca dispara escrituras o descargas reales: en tiempo real.
+        await tester.runAsync(() async {
+          await tester.tap(searchUpdatesTile);
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.runAsync(() async {
           await upToDateReached.future;
           await Future<void>.delayed(Duration.zero);
@@ -463,7 +507,7 @@ void main() {
         platform: _FakeUpdatePlatform(officialBuild: false),
         client: MockClient((_) async => http.Response('', 500)),
       );
-      final notOfficialReached = Completer<void>();
+      final notOfficialReached = await _realCompleter(tester);
       env.update.addListener(() {
         if (env.update.status == UpdateStatus.notOfficial &&
             !notOfficialReached.isCompleted) {
@@ -480,7 +524,11 @@ void main() {
 
         final searchUpdatesTile = find.text('Buscar actualizaciones');
         await tester.ensureVisible(searchUpdatesTile);
-        await tester.tap(searchUpdatesTile);
+        // Lo que toca dispara escrituras o descargas reales: en tiempo real.
+        await tester.runAsync(() async {
+          await tester.tap(searchUpdatesTile);
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.runAsync(() async {
           await notOfficialReached.future;
           await Future<void>.delayed(Duration.zero);
@@ -527,8 +575,8 @@ void main() {
         installResult: 'error:Error en paquete',
       );
       final env = await _createEnv(tester, client: client, platform: platform);
-      final errorReached = Completer<void>();
-      final installingReached = Completer<void>();
+      final errorReached = await _realCompleter(tester);
+      final installingReached = await _realCompleter(tester);
       var errorSeen = false;
       env.update.addListener(() {
         if (env.update.status == UpdateStatus.error &&
@@ -550,7 +598,11 @@ void main() {
 
         await tester.tap(find.text('Ver novedades'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Actualizar'));
+        // Lo que toca dispara escrituras o descargas reales: en tiempo real.
+        await tester.runAsync(() async {
+          await tester.tap(find.text('Actualizar'));
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.runAsync(() => errorReached.future);
         await tester.pump();
 
@@ -560,9 +612,13 @@ void main() {
         expect(find.text('Reintentar'), findsOneWidget);
 
         platform.installResult = 'committed';
-        final installCalled = Completer<void>();
+        final installCalled = await _realCompleter(tester);
         platform.onInstallCalled = installCalled;
-        await tester.tap(find.text('Reintentar'));
+        // Lo que toca dispara escrituras o descargas reales: en tiempo real.
+        await tester.runAsync(() async {
+          await tester.tap(find.text('Reintentar'));
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.runAsync(
           () => Future.wait<void>([
             installingReached.future,
@@ -606,7 +662,11 @@ void main() {
         await tester.ensureVisible(switchFinder);
         expect(tester.widget<SwitchListTile>(switchFinder).value, isTrue);
 
-        await tester.tap(switchFinder);
+        // Lo que toca dispara escrituras o descargas reales: en tiempo real.
+        await tester.runAsync(() async {
+          await tester.tap(switchFinder);
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
         await tester.pump();
 
         expect(env.update.autoCheck, isFalse);
