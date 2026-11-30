@@ -173,7 +173,23 @@ class UpdateService extends ChangeNotifier {
       debugPrint('update: error leyendo versionName instalada ($e)');
     }
 
+    // Una APK que sigue en la carpeta de descargas viene de una sesión
+    // anterior: o ya se instaló (Android reabrió la app en la versión nueva)
+    // o se abandonó. Se borra para no dejar ~22 MB en la caché del teléfono.
+    if (_downloadedApkFile == null && !_isBusy) {
+      await _cleanupLeftoverApks();
+    }
+
     _notify();
+  }
+
+  Future<void> _cleanupLeftoverApks() async {
+    try {
+      final dir = await _downloadDirectory();
+      if (await dir.exists()) await _cleanupOldApks(dir);
+    } catch (e) {
+      debugPrint('update: no se pudo limpiar descargas anteriores ($e)');
+    }
   }
 
   void _resetPersistedDefaults() {

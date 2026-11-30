@@ -135,6 +135,26 @@ void main() {
   }
 
   group('load y estado persistido', () {
+    test('al arrancar borra la APK de una actualización anterior', () async {
+      await downloadDir.create(recursive: true);
+      final oldApk = File('${downloadDir.path}/aura-1.1.0.apk');
+      final partial = File('${downloadDir.path}/aura-1.2.0.apk.part');
+      final other = File('${downloadDir.path}/nota.txt');
+      await oldApk.writeAsBytes(List<int>.filled(1024, 7));
+      await partial.writeAsBytes([1, 2, 3]);
+      await other.writeAsString('se queda');
+
+      final service = createService(
+        client: MockClient((_) async => http.Response('', 500)),
+      );
+      addTearDown(service.dispose);
+      await service.load();
+
+      expect(await oldApk.exists(), isFalse);
+      expect(await partial.exists(), isFalse);
+      expect(await other.exists(), isTrue);
+    });
+
     test('usa valores por defecto si falta el archivo o está corrupto', () async {
       final service = createService(
         client: MockClient((_) async => http.Response('', 500)),
