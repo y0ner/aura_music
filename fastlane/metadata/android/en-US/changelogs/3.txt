@@ -1,0 +1,2 @@
+Aura Music 1.1.1:
+- After updating, the downloaded APK is deleted automatically so it no longer takes up space on your phone
