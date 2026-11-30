@@ -5,6 +5,12 @@ All notable changes to **Aura Music** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-11-29
+
+### Fixed
+
+- **Downloaded APK left in the cache:** after an in-app update, the APK (~22 MB) stayed in the phone's cache until the next download. Aura now deletes leftover `.apk` and `.apk.part` files when it starts.
+
 ## [1.1.0] - 2026-11-29
 
 ### Added
@@ -40,5 +46,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **«Nueva playlist» button over the song list:** It now only shows in the *Playlists* view, so it no longer covers the song menus.
 - **Duplicate songs in auto playlists:** Deduplicated repeated tracks (by YouTube video ID across folders) in *Recently Played*, *Most Played*, and *Recently Added* lists.
 
+[1.1.1]: https://github.com/y0ner/aura_music/releases/tag/v1.1.1
 [1.1.0]: https://github.com/y0ner/aura_music/releases/tag/v1.1.0
 [1.0.0]: https://github.com/y0ner/aura_music/releases/tag/v1.0.0
