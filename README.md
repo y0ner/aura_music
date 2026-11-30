@@ -125,6 +125,10 @@ Your filesystem is your library: every subfolder inside `Music/AuraMusic` on And
 - **FIFO download queue:** Track live progress across songs and playlists, cancel active downloads, retry failed items, and clear finished jobs.
 - **Clean artwork & lyrics prefetch:** Automatically crops black letterbox bars from 4:3 YouTube thumbnails when saving covers and prefetches lyrics in the background.
 
+### In-app updates
+
+- **Update from the app:** Aura checks its website once a day (or when you tap *Check for updates* in Settings). When a new version is out, a banner on Home shows the release notes; *Update* downloads the APK with progress, verifies its SHA-256 against the published one and opens Android's installer, keeping your library and likes. Only official builds signed with the Aura key are offered updates.
+
 ### Background playback
 
 - **Android MediaSession:** Plays continuously in the background with a media notification displaying cover art, progress bar, repeat toggle, and like button, plus headset media key support.
@@ -159,7 +163,7 @@ SHA-256: A7:79:B5:5E:1E:05:3B:A6:13:A0:A2:24:A6:18:EF:61:9D:BD:A0:62:76:26:5B:3A
 
 - **No accounts, no ads, no tracking, no analytics.** Aura Music works entirely offline with your local audio files.
 - **Local persistence only:** Liked tracks, play counts, recent searches, cropped cover art, and cached lyrics remain stored on your device.
-- **On-demand network access:** Network requests happen only when you paste a YouTube link in the **Add** tab, when looking up missing lyrics from LRCLIB, or when restoring the missing cover of a song downloaded from YouTube (the thumbnail is fetched once from `i.ytimg.com` using the video ID in the file name).
+- **On-demand network access:** Network requests happen only when you paste a YouTube link in the **Add** tab, when looking up missing lyrics from LRCLIB, when restoring the missing cover of a song downloaded from YouTube (the thumbnail is fetched once from `i.ytimg.com` using the video ID in the file name), or when checking for a new version (at most once a day, it downloads `version.json` from the Aura website; it can be turned off in Settings).
 
 ### Android permissions
 

@@ -124,6 +124,10 @@ Tu sistema de archivos es tu biblioteca: cada subcarpeta dentro de `Music/AuraMu
 - **Cola de descargas FIFO:** Progreso en tiempo real por pista y playlist, cancelar descarga activa, reintentar fallidas y limpiar las terminadas.
 - **Carátulas limpias y precarga de letras:** Recorta automáticamente las franjas negras de las miniaturas 4:3 de YouTube al guardar carátulas y precarga la letra en segundo plano.
 
+### Actualizaciones desde la app
+
+- **Actualiza sin salir de Aura:** una vez al día (o al tocar *Buscar actualizaciones* en Ajustes) Aura consulta su web. Si hay una versión nueva, un aviso en Inicio muestra las novedades; *Actualizar* descarga la APK con progreso, verifica su SHA-256 contra el publicado y abre el instalador de Android, conservando tu biblioteca y tus Me gusta. Solo se ofrecen a las copias oficiales firmadas con la clave de Aura.
+
 ### Reproducción en segundo plano
 
 - **MediaSession en Android:** Sigue sonando en segundo plano con notificación multimedia (carátula, barra de progreso, repetir y Me gusta) y soporte para controles de auriculares.
@@ -158,7 +162,7 @@ SHA-256: A7:79:B5:5E:1E:05:3B:A6:13:A0:A2:24:A6:18:EF:61:9D:BD:A0:62:76:26:5B:3A
 
 - **Sin cuenta, sin anuncios, sin rastreo ni analíticas.** Aura Music funciona sin conexión con tu música local.
 - **Datos solo en tu dispositivo:** Favoritos, historial de reproducción, búsquedas recientes, carátulas recortadas y letras en caché se guardan localmente en el dispositivo.
-- **Red bajo demanda:** La app solo se conecta a internet cuando pegas un enlace de YouTube para descargarlo, cuando busca una letra faltante en LRCLIB o cuando recupera la carátula perdida de una canción descargada de YouTube (pide una sola vez la miniatura a `i.ytimg.com` con el id del video que lleva el nombre del archivo).
+- **Red bajo demanda:** La app solo se conecta a internet cuando pegas un enlace de YouTube para descargarlo, cuando busca una letra faltante en LRCLIB o cuando recupera la carátula perdida de una canción descargada de YouTube (pide una sola vez la miniatura a `i.ytimg.com` con el id del video que lleva el nombre del archivo), o cuando busca una versión nueva (como máximo una vez al día descarga `version.json` de la web de Aura; se puede apagar en Ajustes).
 
 ### Permisos en Android
 
