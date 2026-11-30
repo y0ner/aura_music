@@ -1,24 +1,20 @@
 {
   "schema": 1,
-  "versionName": "1.1.0",
-  "versionCode": 2,
+  "versionName": "1.1.1",
+  "versionCode": 3,
   "minSdk": 24,
   "publishedAt": "2026-11-29",
   "apk": {
-    "url": "https://github.com/y0ner/aura_music/releases/download/v1.1.0/aura-music-v1.1.0-arm64.apk",
-    "sha256": "fe097ae05a411bac1486b2ba05549f095b42ec9d5b00ceb8e05a14f784cd620e",
+    "url": "https://github.com/y0ner/aura_music/releases/download/v1.1.1/aura-music-v1.1.1-arm64.apk",
+    "sha256": "03c023e2005f5ccc4ebd4c2b89aae707c554f091423c8ce7aa0e6ede1f18f1be",
     "size": 22194873
   },
   "notes": {
     "es": [
-      "Actualizaciones desde la app: aviso en Inicio con las novedades y descarga con un toque",
-      "La APK se verifica con su SHA-256 y se instala con el instalador de Android, sin perder tus datos",
-      "Ajustes: buscar actualizaciones a mano o apagar la búsqueda automática"
+      "Después de actualizar, la APK descargada se borra sola y no ocupa espacio en el teléfono"
     ],
     "en": [
-      "In-app updates: a banner on Home shows what's new and updates with one tap",
-      "The APK is verified against its SHA-256 and installed with Android's installer, keeping your data",
-      "Settings: check for updates manually or turn off automatic checks"
+      "After updating, the downloaded APK is deleted automatically so it no longer takes up space on your phone"
     ]
   }
 }
